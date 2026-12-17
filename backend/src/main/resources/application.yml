@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: green-services-api
+  config:
+    # Variables en un archivo .env (formato CLAVE=valor) junto al backend o en la carpeta del proyecto.
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    # Supabase: botón "Connect" > Session pooler (puerto 5432). Ver README.
+    url: ${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/green}
+    username: ${SUPABASE_DB_USER:postgres}
+    password: ${SUPABASE_DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 5
+  mail:
+    # Servidor de correo (SMTP). Si GREEN_SMTP_HOST queda vacío, el tablero NO envía nada.
+    host: ${GREEN_SMTP_HOST:}
+    port: ${GREEN_SMTP_PORT:587}
+    username: ${GREEN_SMTP_USUARIO:}
+    password: ${GREEN_SMTP_CLAVE:}
+    properties:
+      mail.smtp.auth: ${GREEN_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 15000
+  servlet:
+    multipart:
+      # Archivos CSV que los colaboradores suben desde el tablero (sección "Subir datos").
+      max-file-size: 20MB
+      max-request-size: 60MB
+  flyway:
+    # Crea las tablas al arrancar. Contra Supabase es DDL: actívelo solo cuando lo haya aprobado.
+    enabled: ${GREEN_FLYWAY_ENABLED:true}
+
+green:
+  # Carpeta del paquete (la que contiene 01_Datos, 02_Documentacion y 05_Validacion)
+  paquete-ruta: ${GREEN_PAQUETE_RUTA:..}
+  # Copia del último paquete subido desde el tablero (base para la siguiente subida).
+  subidas-ruta: ${GREEN_SUBIDAS_RUTA:../.tmp/paquete_vigente}
+  # Si se llena, el tablero pide esta clave antes de reemplazar los datos (recomendado si otros entran al portal).
+  subida-clave: ${GREEN_SUBIDA_CLAVE:}
+  correo:
+    # Remitente que verán los clientes. Debe ser una cuenta que el SMTP permita usar.
+    remitente: ${GREEN_CORREO_REMITENTE:}
+    remitente-nombre: ${GREEN_CORREO_NOMBRE:Green Services}
+    # Zona horaria de los envíos programados.
+    zona: ${GREEN_ZONA_HORARIA:America/Bogota}
+  asesor:
+    # Asesor comercial para Claude (servidor MCP en http://localhost:8080/mcp). Ver README, sección 9.
+    # Si se llena, quien se conecte al asesor debe enviar este token (útil si se usa desde otro computador de la red).
+    token: ${GREEN_MCP_TOKEN:}
+    # Informe del lunes automático: correo del gerente. Vacío = apagado.
+    informe-lunes-para: ${GREEN_INFORME_LUNES_PARA:}
+
+server:
+  port: ${PORT:8080}
+
+management:
+  health:
+    mail:
+      # Sin SMTP configurado el chequeo de correo marcaría la app como caída (y iniciar.cmd no abriría el tablero).
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

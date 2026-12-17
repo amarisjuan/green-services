@@ -1,0 +1,1 @@
+{"smtpConfigurado": true, "remitente": "", "config": {"activo": true, "modo": "PRUEBA", "correoPrueba": "pruebas@greenservices.demo", "diasSemana": ["LUN", "MIE", "VIE"], "fechas": [], "hora": "08:00:00", "cantidad": 5, "noRepetirDias": 7}, "proximoEnvio": "2026-12-04T08:00:00", "enviadoHoy": false, "zona": "America/Bogota", "clientesConCorreo": 0}

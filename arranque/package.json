@@ -1,0 +1,6 @@
+{
+  "name": "green-services-agente",
+  "private": true,
+  "type": "module",
+  "description": "Scripts deterministas (capa 3) del proyecto Green Services"
+}

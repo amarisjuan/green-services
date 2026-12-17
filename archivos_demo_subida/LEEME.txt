@@ -1,0 +1,15 @@
+ARCHIVOS DE PRUEBA PARA "SUBIR DATOS"
+
+1_valido\ventas.csv y 1_valido\clientes.csv
+  Son los mismos archivos oficiales del reto. Pasan todas las revisiones.
+  Si confirma la carga, el tablero queda con las mismas cifras de antes.
+
+2_con_errores\ventas.csv
+  20 ventas con 4 errores a propósito:
+    - fila 4:  cliente CLI999 que no existe
+    - fila 7:  fecha 30 de febrero (no existe)
+    - fila 10: moneda EUR (solo se acepta COP o USD)
+    - fila 13: producto PRO99 que no existe
+  El tablero los muestra y no deja guardar.
+
+Importante: el archivo debe llamarse exactamente ventas.csv / clientes.csv.
